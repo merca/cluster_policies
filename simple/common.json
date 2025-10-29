@@ -1,0 +1,18 @@
+{
+  "spark_version": {
+    "type": "unlimited",
+    "defaultValue": "auto:latest-lts"
+  },
+  "node_type_id": {
+    "type": "unlimited",
+    "defaultValue": "Standard_DS3_v2"
+  },
+  "autotermination_minutes": {
+    "type": "fixed",
+    "value": 60
+  },
+  "spark_conf.spark.databricks.cluster.profile": {
+    "type": "forbidden",
+    "hidden": true
+  }
+}

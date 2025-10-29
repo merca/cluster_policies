@@ -1,0 +1,15 @@
+{
+  "autotermination_minutes": {
+    "type": "fixed",
+    "value": 120
+  },
+  "num_workers": {
+    "type": "range",
+    "minValue": 2,
+    "maxValue": 10
+  },
+  "spark_conf.spark.databricks.delta.optimizeWrite.enabled": {
+    "type": "fixed",
+    "value": "true"
+  }
+}

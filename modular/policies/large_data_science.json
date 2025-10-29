@@ -1,0 +1,109 @@
+{
+  "cluster_type": {
+    "type": "fixed",
+    "value": "all-purpose"
+  },
+  "data_security_mode": {
+    "type": "fixed",
+    "value": "SINGLE_USER"
+  },
+  "num_workers": {
+    "type": "range",
+    "minValue": 0,
+    "maxValue": 16,
+    "defaultValue": 4
+  },
+  "autoscale": {
+    "type": "fixed",
+    "value": {
+      "min_workers": 2,
+      "max_workers": 16
+    }
+  },
+  "node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "r6gd.4xlarge",
+      "r6gd.8xlarge",
+      "r6gd.12xlarge",
+      "r5d.4xlarge",
+      "r5d.8xlarge",
+      "r5d.12xlarge",
+      "c6gd.8xlarge",
+      "c6gd.16xlarge"
+    ],
+    "defaultValue": "r6gd.4xlarge"
+  },
+  "driver_node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "r6gd.4xlarge",
+      "r6gd.8xlarge",
+      "r6gd.12xlarge",
+      "r5d.4xlarge",
+      "r5d.8xlarge"
+    ],
+    "defaultValue": "r6gd.4xlarge"
+  },
+  "autotermination_minutes": {
+    "type": "range",
+    "minValue": 30,
+    "maxValue": 180,
+    "defaultValue": 60
+  },
+  "runtime_engine": {
+    "type": "unlimited",
+    "defaultValue": "STANDARD"
+  },
+  "spark_conf.spark.databricks.io.cache.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.io.cache.maxDiskUsage": {
+    "type": "fixed",
+    "value": "200g",
+    "hidden": true
+  },
+  "spark_conf.spark.sql.execution.arrow.pyspark.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.sql.adaptive.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.python.worker.reuse": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.delta.preview.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "aws_attributes.first_on_demand": {
+    "type": "fixed",
+    "value": 1,
+    "hidden": true
+  },
+  "aws_attributes.availability": {
+    "type": "fixed",
+    "value": "SPOT_WITH_FALLBACK",
+    "hidden": true
+  },
+  "init_scripts": {
+    "type": "unlimited"
+  },
+  "custom_tags.ResourceClass": {
+    "type": "fixed",
+    "value": "DataScience"
+  },
+  "custom_tags.Size": {
+    "type": "fixed",
+    "value": "Large"
+  }
+}

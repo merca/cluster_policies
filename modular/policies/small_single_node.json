@@ -1,0 +1,58 @@
+{
+  "cluster_type": {
+    "type": "fixed",
+    "value": "all-purpose"
+  },
+  "data_security_mode": {
+    "type": "fixed",
+    "value": "SINGLE_USER"
+  },
+  "num_workers": {
+    "type": "fixed",
+    "value": 0,
+    "hidden": true
+  },
+  "node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "m6gd.xlarge",
+      "m6gd.2xlarge",
+      "m5d.xlarge",
+      "m5d.2xlarge"
+    ],
+    "defaultValue": "m6gd.xlarge"
+  },
+  "driver_node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "m6gd.xlarge",
+      "m6gd.2xlarge",
+      "m5d.xlarge",
+      "m5d.2xlarge"
+    ],
+    "defaultValue": "m6gd.xlarge"
+  },
+  "autotermination_minutes": {
+    "type": "fixed",
+    "value": 30,
+    "hidden": false
+  },
+  "spark_conf.spark.master": {
+    "type": "fixed",
+    "value": "local[*, 4]",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.cluster.profile": {
+    "type": "fixed",
+    "value": "singleNode",
+    "hidden": true
+  },
+  "custom_tags.ResourceClass": {
+    "type": "fixed",
+    "value": "SingleNode"
+  },
+  "custom_tags.Size": {
+    "type": "fixed",
+    "value": "Small"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "cluster_type": {
+    "type": "fixed",
+    "value": "all-purpose"
+  },
+  "data_security_mode": {
+    "type": "fixed",
+    "value": "USER_ISOLATION"
+  },
+  "num_workers": {
+    "type": "range",
+    "minValue": 2,
+    "maxValue": 8,
+    "defaultValue": 2
+  },
+  "autoscale": {
+    "type": "fixed",
+    "value": {
+      "min_workers": 2,
+      "max_workers": 8
+    }
+  },
+  "node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "m6gd.4xlarge",
+      "m6gd.8xlarge",
+      "r6gd.4xlarge",
+      "i3.4xlarge",
+      "i3.8xlarge"
+    ],
+    "defaultValue": "m6gd.4xlarge"
+  },
+  "driver_node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "m6gd.2xlarge",
+      "m6gd.4xlarge",
+      "r6gd.2xlarge",
+      "r6gd.4xlarge"
+    ],
+    "defaultValue": "m6gd.2xlarge"
+  },
+  "autotermination_minutes": {
+    "type": "fixed",
+    "value": 120,
+    "hidden": false
+  },
+  "runtime_engine": {
+    "type": "fixed",
+    "value": "PHOTON",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.delta.optimizeWrite.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.delta.autoCompact.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.databricks.io.cache.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.sql.adaptive.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "spark_conf.spark.sql.adaptive.coalescePartitions.enabled": {
+    "type": "fixed",
+    "value": "true",
+    "hidden": true
+  },
+  "aws_attributes.first_on_demand": {
+    "type": "fixed",
+    "value": 1,
+    "hidden": true
+  },
+  "aws_attributes.availability": {
+    "type": "fixed",
+    "value": "SPOT_WITH_FALLBACK",
+    "hidden": true
+  },
+  "aws_attributes.ebs_volume_type": {
+    "type": "fixed",
+    "value": "GENERAL_PURPOSE_SSD",
+    "hidden": true
+  },
+  "aws_attributes.ebs_volume_count": {
+    "type": "fixed",
+    "value": 1,
+    "hidden": true
+  },
+  "custom_tags.ResourceClass": {
+    "type": "fixed",
+    "value": "DataEngineering"
+  },
+  "custom_tags.Size": {
+    "type": "fixed",
+    "value": "Medium"
+  }
+}
